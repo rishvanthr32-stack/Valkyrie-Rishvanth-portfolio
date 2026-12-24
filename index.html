@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rishvanth | Resume</title>
-<meta name="description" content="Rishvanth — Computer Science student specializing in Artificial Intelligence and Machine Learning, based in Coimbatore, India.">
+<title>Rishvanth | Computer Science Student | AI & ML</title>
+<meta name="description" content="Rishvanth — Computer Science student specializing in Artificial Intelligence & Machine Learning, based in Coimbatore, India. Seeking Software & AI/ML Internships.">
+<meta name="author" content="Rishvanth P.">
 <meta property="og:title" content="Rishvanth | Resume">
-<meta property="og:description" content="Computer Science (AI &amp; ML) student in Coimbatore, India. Seeking Software &amp; AI/ML Internships.">
+<meta property="og:description" content="Computer Science (AI & ML) student in Coimbatore, India. Seeking Software & AI/ML Internships.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://yourusername.github.io/rishvanth-resume/">
 <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -24,8 +26,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Schibsted+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
-  /* ---------- Tokens ---------- */
+  /* ---------- Design Tokens (Preserved) ---------- */
   :root {
     --paper: #f3eee4;
     --paper-2: #ebe4d6;
@@ -91,7 +94,6 @@
     padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
     transition: background-color .4s var(--ease), color .4s var(--ease);
   }
-  /* graph-paper grid */
   body::before {
     content: "";
     position: fixed; inset: 0; z-index: -2; pointer-events: none;
@@ -101,7 +103,6 @@
     background-size: 28px 28px;
     mask-image: radial-gradient(ellipse 90% 70% at 70% 10%, #000 30%, transparent 85%);
   }
-  /* grain */
   body::after {
     content: "";
     position: fixed; inset: 0; z-index: 50; pointer-events: none;
@@ -123,6 +124,23 @@
   .skip:focus { top: 1rem; }
 
   .mono { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* ---------- Email link style ---------- */
+  .email-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+  .email-link:hover { color: var(--accent); }
+
+  /* ---------- Heading & Subheading Hover Effects ---------- */
+  h1, h2, h3, h4 {
+    color: var(--ink);
+  }
+  h1:hover, h2:hover, h3:hover, h4:hover {
+    color: var(--accent);
+  }
 
   /* ---------- Layout ---------- */
   .page {
@@ -265,7 +283,7 @@
   }
   .sec h2 em { font-style: italic; font-weight: 300; }
 
-  /* summary */
+  /* summary / about */
   .summary {
     font-family: var(--serif); font-weight: 340;
     font-variation-settings: "opsz" 24;
@@ -277,16 +295,14 @@
     padding: .06em .1em 0 0; color: var(--accent); font-style: italic;
   }
 
-  /* skills */
+  /* skills (clean list, no percentage bars) */
   .skills { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; }
   .skill-col h3 { color: var(--ink-faint); font-weight: 500; padding-bottom: .6rem; border-bottom: 1px solid var(--ink); }
   .skill-list { list-style: none; }
   .skill-list li {
     display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
     padding: .7rem 0; border-bottom: 1px dashed var(--rule);
-    transition: padding-left .3s var(--ease);
   }
-  .skill-list li:hover { padding-left: .5rem; }
   .skill-list .lang {
     font-family: var(--serif); font-weight: 400; font-variation-settings: "opsz" 72;
     font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.1;
@@ -354,21 +370,190 @@
   .now .mono { font-size: .62rem; color: var(--accent); white-space: nowrap; }
   .now i { display: block; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--paper); margin-top: .35rem; }
 
-  /* footer */
-  .foot {
-    margin-top: clamp(3rem, 8vw, 5rem);
-    padding-top: 1.25rem; padding-bottom: 5rem; border-top: 1px solid var(--ink);
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem;
-    color: var(--ink-soft);
+  /* ---------- New Sections ---------- */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
   }
-  .foot a { text-decoration: none; }
-  .foot a:hover { color: var(--accent); }
+  .info-card {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 1.25rem;
+    background: var(--paper-2);
+    transition: transform .2s var(--ease), border-color .2s var(--ease);
+  }
+  .info-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .info-card h4 { font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-faint); margin-bottom: .5rem; }
+  .info-card p { font-size: .92rem; color: var(--ink-soft); margin: 0; line-height: 1.5; }
+  .info-card a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  .info-card a:hover { color: var(--ink); }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    font-size: .95rem;
+  }
+  .contact-item .icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    background: var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* ---------- Timeline ---------- */
+  .tl-group { margin-bottom: 2rem; }
+  .tl-group h4 { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; margin-bottom: 1rem; color: var(--ink); }
+
+  /* ---------- Contact Footer Icons ---------- */
+  .contact-footer {
+    border-top: 1px solid var(--rule);
+    padding: 48px 0 64px;
+    text-align: center;
+  }
+  .contact-footer .connect-title {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .contact-footer .connect-subtitle {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin-bottom: 28px;
+  }
+  .social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .icon-link {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+  }
+  .icon-link i {
+    font-size: 20px;
+    color: var(--ink);
+    transition: color 0.2s var(--ease);
+  }
+  .icon-link:hover {
+    transform: translateY(-3px);
+    border-color: #2563EB;
+    background-color: #2563EB;
+  }
+  .icon-link:hover i {
+    color: #fff;
+  }
+  @media (max-width: 640px) {
+    .social-icons { gap: 14px; }
+    .icon-link { width: 40px; height: 40px; }
+    .icon-link i { font-size: 18px; }
+  }
 
   /* ---------- Motion ---------- */
   .js .rise { opacity: 0; transform: translateY(14px); transition: opacity .55s var(--ease), transform .55s var(--ease); transition-delay: var(--d, 0s); }
   .js .rise.in { opacity: 1; transform: none; }
   .js .name .ch { opacity: 0; transform: translateY(.3em) rotate(3deg); animation: letter .6s var(--ease) forwards; animation-delay: calc(var(--i) * 25ms + .05s); }
   @keyframes letter { to { opacity: 1; transform: none; } }
+
+  /* ---------- Bouncing Animations (Website-wide) ---------- */
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes bounce-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes bounce-tiny {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  /* Continuous gentle bounce on main action buttons */
+  #pdfBtn, #themeToggle, #getInTouchBtn {
+    animation: bounce-slow 2.5s infinite ease-in-out;
+  }
+
+  /* Continuous float on hero visual */
+  .hero-visual {
+    animation: float 4s infinite ease-in-out;
+  }
+
+  /* Hover bounce for ALL interactive elements */
+  .btn:hover {
+    animation: bounce 0.5s ease;
+  }
+  .index a:hover {
+    animation: bounce-tiny 0.4s ease;
+  }
+  .nav-links a:hover {
+    animation: bounce-tiny 0.4s ease;
+  }
+  .info-card:hover {
+    animation: bounce 0.5s ease;
+  }
+  .icon-link:hover {
+    animation: bounce 0.5s ease;
+  }
+  .status .btn:hover {
+    animation: bounce-tiny 0.4s ease;
+  }
+  .skill-list li:hover {
+    animation: bounce-tiny 0.4s ease;
+  }
+  .project-card:hover, article.info-card:hover {
+    animation: bounce 0.5s ease;
+  }
+
+  /* Hover pulse for headings and subheadings */
+  h1:hover, h2:hover, h3:hover, h4:hover {
+    animation: pulse 0.4s ease;
+    color: var(--accent);
+  }
+
+  /* Hover bounce for all external links and email links */
+  a.email-link:hover, a[target="_blank"]:hover {
+    animation: bounce-tiny 0.4s ease;
+  }
+
+  /* Social icon bounce */
+  .icon-link:hover i {
+    animation: pulse 0.4s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -381,11 +566,13 @@
     .index { display: none; }
     .hero-lede { grid-column: 1 / -1; }
     .hero-meta { grid-column: 1 / -1; }
+    .skills { grid-template-columns: 1fr; gap: 2rem; }
   }
   @media (max-width: 640px) {
     body { font-size: 1rem; }
     .bar .loc { display: none; }
-    .skills { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .hero-actions .btn { width: 100%; justify-content: center; }
     .ledger thead { display: none; }
     .ledger tr { display: grid; grid-template-columns: 2.2rem 1fr; border-bottom: 1px solid var(--rule); padding: .9rem 0; }
     .ledger td { border: 0; padding: 0; }
@@ -400,7 +587,7 @@
   /* ---------- Print ---------- */
   @media print {
     :root { --paper: #fff; --ink: #1d1a15; --ink-soft: #4a443b; --rule: #ccc; }
-    body::before, body::after, .bar-right, .index, .timeline, .status-actions, .skip { display: none !important; }
+    body::before, body::after, .bar-right, .index, .timeline, .status-actions, .skip, .no-print { display: none !important; }
     .js .rise, .js .name .ch { opacity: 1 !important; transform: none !important; animation: none !important; }
     .body { grid-template-columns: 1fr; }
     .name { font-size: 4.5rem; }
@@ -408,6 +595,7 @@
     .status { background: none; color: var(--ink); border: 1px solid var(--rule); }
     .status p, .status .date { color: var(--ink-soft); }
     .sec { break-inside: avoid; padding-bottom: 1.25rem; margin-bottom: 1.25rem; }
+    .page { padding: 0; }
   }
 </style>
 </head>
@@ -440,7 +628,7 @@
     <p class="hero-lede rise" style="--d:.55s">Computer Science student in <b>Artificial Intelligence &amp; Machine Learning</b>, learning by writing code every day.</p>
 
     <ul class="hero-meta rise" style="--d:.7s">
-      <li><span class="mono">Email</span><a href="mailto:rishvanthr32@gmail.com">rishvanthr32@gmail.com <span class="arr" aria-hidden="true">&#8599;</span></a></li>
+      <li><span class="mono">Email</span><a href="https://mail.google.com/mail/?view=cm&fs=1&to=rishvanthr32@gmail.com&su=&body=" target="_blank" rel="noopener noreferrer" class="email-link">rishvanthr32@gmail.com <span class="arr" aria-hidden="true">&#8599;</span></a></li>
       <li><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/rishvanth-p-9111b9373/" target="_blank" rel="noopener noreferrer">rishvanth-p <span class="arr" aria-hidden="true">&#8599;</span></a></li>
       <li><span class="mono">GitHub</span><a href="https://github.com/rishvanthr32-stack" target="_blank" rel="noopener noreferrer">rishvanthr32-stack <span class="arr" aria-hidden="true">&#8599;</span></a></li>
       <li><span class="mono">Based in</span><span>Coimbatore, India</span></li>
@@ -451,23 +639,50 @@
     <nav aria-label="Sections">
       <ol class="index">
         <li class="index-title mono">Contents</li>
-        <li><a href="#summary"><span class="mono">01</span>Summary</a></li>
-        <li><a href="#skills"><span class="mono">02</span>Skills</a></li>
-        <li><a href="#training"><span class="mono">03</span>Training</a></li>
-        <li><a href="#status"><span class="mono">04</span>Status</a></li>
-        <li><a href="#education"><span class="mono">05</span>Education</a></li>
+        <li><a href="#about"><span class="mono">01</span>About Me</a></li>
+        <li><a href="#experience"><span class="mono">02</span>Experience &amp; Learning</a></li>
+        <li><a href="#skills"><span class="mono">03</span>Technical Skills</a></li>
+        <li><a href="#education"><span class="mono">04</span>Education</a></li>
+        <li><a href="#languages"><span class="mono">05</span>Languages</a></li>
+        <li><a href="#contact"><span class="mono">06</span>Contact</a></li>
       </ol>
     </nav>
 
     <main id="content">
 
-      <section class="sec" id="summary" aria-labelledby="h-summary">
-        <div class="sec-head rise"><span class="sec-num">01</span><h2 id="h-summary">Summary</h2></div>
+      <!-- About Me -->
+      <section class="sec" id="about" aria-labelledby="h-about">
+        <div class="sec-head rise"><span class="sec-num">01</span><h2 id="h-about">About Me</h2></div>
         <p class="summary rise" style="--d:.1s">Computer Science student specializing in Artificial Intelligence and Machine Learning, building hands-on skills in programming and problem solving through practice platforms and coding projects. Actively seeking opportunities to apply these skills in a professional setting.</p>
       </section>
 
+      <!-- Experience & Learning Activities -->
+      <section class="sec" id="experience" aria-labelledby="h-experience">
+        <div class="sec-head rise"><span class="sec-num">02</span><h2 id="h-experience">Experience &amp; Learning Activities</h2></div>
+
+        <div class="tl-group rise" style="--d:.1s">
+          <h4>Professional Experience</h4>
+          <p style="color:var(--ink-soft); font-style:italic;">No formal employment or internships listed yet. Add your experience here as you complete internships or jobs.</p>
+        </div>
+
+        <div class="tl-group rise" style="--d:.2s">
+          <h4>Learning Activities</h4>
+          <table class="ledger rise" style="--d:.3s">
+            <thead><tr><th scope="col">No.</th><th scope="col">Platform</th><th scope="col">Focus</th></tr></thead>
+            <tbody>
+              <tr><td>i.</td><td class="plat">Codecademy</td><td class="desc">Interactive coding courses</td></tr>
+              <tr><td>ii.</td><td class="plat">W3Schools</td><td class="desc">Programming tutorials and learning paths</td></tr>
+              <tr><td>iii.</td><td class="plat">Programiz</td><td class="desc">Online compiler and programming tutorials</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+
+
+      <!-- Technical Skills -->
       <section class="sec" id="skills" aria-labelledby="h-skills">
-        <div class="sec-head rise"><span class="sec-num">02</span><h2 id="h-skills">Skills <em>&amp; tools</em></h2></div>
+        <div class="sec-head rise"><span class="sec-num">03</span><h2 id="h-skills">Technical Skills</h2></div>
         <div class="skills">
           <div class="skill-col rise" style="--d:.1s">
             <h3 class="mono">Programming languages</h3>
@@ -490,40 +705,14 @@
         </div>
       </section>
 
-      <section class="sec" id="training" aria-labelledby="h-training">
-        <div class="sec-head rise"><span class="sec-num">03</span><h2 id="h-training">Training <em>&amp; practice</em></h2></div>
-        <table class="ledger rise" style="--d:.1s">
-          <thead><tr><th scope="col">No.</th><th scope="col">Platform</th><th scope="col">Focus</th></tr></thead>
-          <tbody>
-            <tr><td>i.</td><td class="plat">Codecademy</td><td class="desc">Interactive coding courses</td></tr>
-            <tr><td>ii.</td><td class="plat">W3Schools</td><td class="desc">Programming tutorials and learning paths</td></tr>
-            <tr><td>iii.</td><td class="plat">Programiz</td><td class="desc">Online compiler and programming tutorials</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section class="sec" id="status" aria-labelledby="h-status">
-        <div class="sec-head rise"><span class="sec-num">04</span><h2 id="h-status">Current <em>status</em></h2></div>
-        <div class="status rise" style="--d:.1s">
-          <span class="status-dot lg" aria-hidden="true"></span>
-          <div>
-            <h3>Seeking Software &amp; AI/ML Internships</h3>
-            <p>Student · Coimbatore, India</p>
-          </div>
-          <span class="date">Nov 2026 – Present</span>
-          <div class="status-actions">
-            <a class="btn" href="mailto:rishvanthr32@gmail.com">Get in touch</a>
-            <a class="btn" href="https://www.linkedin.com/in/rishvanth-p-9111b9373/" target="_blank" rel="noopener noreferrer">View LinkedIn</a>
-          </div>
-        </div>
-      </section>
-
+      <!-- Education -->
       <section class="sec" id="education" aria-labelledby="h-education">
-        <div class="sec-head rise"><span class="sec-num">05</span><h2 id="h-education">Education</h2></div>
+        <div class="sec-head rise"><span class="sec-num">04</span><h2 id="h-education">Education</h2></div>
         <div class="edu">
           <div class="rise" style="--d:.1s">
             <p class="edu-deg">B.Sc. Computer Science <em>(Artificial Intelligence &amp; Machine Learning)</em></p>
             <p class="edu-school">Sri Ramakrishna Mission Vidyalaya College of Arts and Science · Coimbatore, Tamil Nadu, India</p>
+            <p class="mono" style="margin-top:.5rem; color:var(--ink-soft);">2025 – 2028 · Expected Graduation: 2028</p>
           </div>
           <div class="timeline rise" style="--d:.2s" id="timeline" data-start="2025" data-end="2028" role="img" aria-label="Programme runs from 2025 to 2028">
             <div class="now" aria-hidden="true"><span class="mono">Today</span><i></i></div>
@@ -533,24 +722,103 @@
         </div>
       </section>
 
+
+
+
+
+
+
+
+
+      <!-- Languages -->
+      <section class="sec" id="languages" aria-labelledby="h-languages">
+        <div class="sec-head rise"><span class="sec-num">05</span><h2 id="h-languages">Languages</h2></div>
+        <div class="card-grid">
+          <div class="info-card rise" style="--d:.1s">
+            <h4>English</h4>
+            <p>Self-learned</p>
+            <p style="font-size:0.82rem; color:var(--ink-soft); margin-top:0.5rem;">Self-taught proficiency in reading, writing, and speaking.</p>
+          </div>
+          <div class="info-card rise" style="--d:.2s">
+            <h4>Malayalam</h4>
+            <p>Mother tongue</p>
+          </div>
+          <div class="info-card rise" style="--d:.3s">
+            <h4>Tamil</h4>
+            <p>City language</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="sec" id="contact" aria-labelledby="h-contact">
+        <div class="sec-head rise"><span class="sec-num">06</span><h2 id="h-contact">Contact</h2></div>
+        <div class="contact-links rise" style="--d:.1s">
+          <div class="contact-item">
+            <span class="icon">✉️</span>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rishvanthr32@gmail.com&su=&body=" target="_blank" rel="noopener noreferrer" class="email-link">rishvanthr32@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="icon">💼</span>
+            <a href="https://www.linkedin.com/in/rishvanth-p-9111b9373/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+          </div>
+          <div class="contact-item">
+            <span class="icon">🐙</span>
+            <a href="https://github.com/rishvanthr32-stack" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+          </div>
+          <div class="contact-item">
+            <span class="icon">📱</span>
+            <a href="https://wa.me/918122272034" target="_blank" rel="noopener noreferrer">WhatsApp: +91 8122272034</a>
+          </div>
+          <div class="contact-item">
+            <span class="icon">📍</span>
+            <span>Coimbatore, Tamil Nadu, India</span>
+          </div>
+        </div>
+        <div class="rise" style="--d:.2s; margin-top:1.5rem;">
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rishvanthr32@gmail.com&su=&body=" id="getInTouchBtn" class="btn" target="_blank" rel="noopener noreferrer">Get in Touch (Gmail)</a>
+        </div>
+      </section>
+
     </main>
   </div>
 
-  <footer class="foot mono">
+  <footer class="foot mono no-print">
     <span id="lastUpdated">Last updated 16/12/2026</span>
     <span id="visitStats">Views: — · Last seen: —</span>
     <a href="#name">Back to top &#8593;</a>
   </footer>
 
+  <!-- Contact Footer Icons -->
+  <section class="contact-footer" id="contact-footer" aria-label="Connect with me">
+    <div class="container">
+      <h2 class="connect-title">Let's Connect</h2>
+      <p class="connect-subtitle">Have an opportunity, project, or question? Feel free to reach out!</p>
+      <div class="social-icons">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rishvanthr32@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Gmail" class="icon-link gmail" title="Gmail">
+          <i class="fa-regular fa-envelope"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/rishvanth-p-9111b9373/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="icon-link linkedin" title="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="https://github.com/rishvanthr32-stack" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="icon-link github" title="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://wa.me/918122720234" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="icon-link whatsapp" title="WhatsApp">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
   (function () {
     var root = document.documentElement;
 
-    /* Theme toggle (persisted) */
+    /* ---------- Theme toggle (preserved) ---------- */
     var mq = window.matchMedia("(prefers-color-scheme: dark)");
     document.getElementById("themeToggle").addEventListener("click", function () {
       var current = root.getAttribute("data-theme") || (mq.matches ? "dark" : "light");
@@ -559,89 +827,7 @@
       try { localStorage.setItem("theme", next); } catch (e) {}
     });
 
-    /* ---------- Download PDF Resume (single source of truth) ---------- */
-    /* The PDF is built from the same on-screen HTML, so whenever you edit
-       the website content the PDF reflects it automatically — no separate
-       PDF file to maintain. */
-    (function () {
-      var btn = document.getElementById("pdfBtn");
-      if (!btn || typeof htmltoimage === "undefined" || typeof jspdf === "undefined") return;
-
-      btn.addEventListener("click", async function () {
-        var span = btn.querySelector("span");
-        var originalLabel = span.textContent;
-        var page = document.querySelector(".page");
-        var savedTheme = root.getAttribute("data-theme");
-
-        span.textContent = "Generating PDF…";
-        btn.disabled = true;
-
-        // Force light theme for a clean, print-like PDF
-        root.removeAttribute("data-theme");
-
-        // Temporary capture styles: hide screen-only decorations,
-        // freeze animations, compact layout to one page.
-        var style = document.createElement("style");
-        style.id = "pdf-capture-styles";
-        style.textContent = [
-          "body::before, body::after { display: none !important; }",
-          ".bar-right, .index, .skip, .hero-meta a .arr, .foot a { display: none !important; }",
-          ".rise { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }",
-          ".page { width: 860px !important; max-width: none !important; background: #fff !important; padding: 40px 56px !important; }",
-          ".name { font-size: 3.4rem !important; }",
-          ".status { background: none !important; color: var(--ink) !important; border: 1px solid var(--rule) !important; }",
-          ".status p, .status .date { color: var(--ink-soft) !important; }",
-          ".sec { break-inside: avoid; page-break-inside: avoid; }",
-          ".track-fill { transform: scaleX(1) !important; }",
-          ".now i { opacity: 1 !important; }"
-        ].join("\n");
-        document.head.appendChild(style);
-
-        try {
-          var dataUrl = await htmltoimage.toPng(page, { cacheBust: true });
-
-          var pdf = new jspdf.jsPDF({ orientation: "p", unit: "mm", format: "a4" });
-          var pdfW = pdf.internal.pageSize.getWidth();   // 210 mm
-          var pdfH = pdf.internal.pageSize.getHeight();  // 297 mm
-
-          var img = new Image();
-          img.src = dataUrl;
-          await new Promise(function (res) { img.onload = res; });
-
-          var imgRatio = img.width / img.height;
-          var pageRatio = pdfW / pdfH;
-          var drawW, drawH;
-
-          if (imgRatio > pageRatio) {
-            drawW = pdfW;
-            drawH = pdfW / imgRatio;
-          } else {
-            drawH = pdfH;
-            drawW = pdfH * imgRatio;
-          }
-          // Clamp to a single page
-          if (drawH > pdfH) { drawH = pdfH; drawW = pdfH * imgRatio; }
-          if (drawW > pdfW) { drawW = pdfW; drawH = pdfW / imgRatio; }
-
-          var x = (pdfW - drawW) / 2;
-          var y = (pdfH - drawH) / 2;
-          pdf.addImage(dataUrl, "PNG", x, y, drawW, drawH);
-          pdf.save("Rishvanth_Resume.pdf");
-        } catch (err) {
-          console.error("PDF generation failed:", err);
-          alert("Could not generate PDF. Use your browser's Print → Save as PDF instead.");
-        } finally {
-          var captureStyle = document.getElementById("pdf-capture-styles");
-          if (captureStyle) captureStyle.remove();
-          if (savedTheme) root.setAttribute("data-theme", savedTheme);
-          else root.removeAttribute("data-theme");
-          btn.disabled = false;
-          span.textContent = originalLabel;
-        }
-      });
-    })();
-
-    /* Split name into letters for the entrance animation */
+    /* ---------- Split name animation (preserved) ---------- */
     var split = document.querySelector(".name .split");
     if (split) {
       var text = split.textContent; split.textContent = "";
@@ -654,16 +840,17 @@
       if (dot) { dot.classList.add("ch"); dot.style.setProperty("--i", text.length + 1); }
     }
 
-    /* Timeline: position "today" between Jan 2025 and Dec 2028 */
+    /* ---------- Timeline (preserved) ---------- */
     var tl = document.getElementById("timeline");
     function setTimeline() {
+      if (!tl) return;
       var start = new Date(+tl.dataset.start, 0, 1).getTime();
       var end = new Date(+tl.dataset.end, 11, 31).getTime();
       var p = Math.min(1, Math.max(0, (Date.now() - start) / (end - start)));
       tl.style.setProperty("--p", p.toFixed(4));
     }
 
-    /* Reveal on scroll */
+    /* ---------- Reveal on scroll (preserved) ---------- */
     var items = document.querySelectorAll(".rise");
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
@@ -681,7 +868,7 @@
       setTimeline();
     }
 
-    /* Active section in the index */
+    /* ---------- Active section in index (preserved) ---------- */
     var links = document.querySelectorAll(".index a");
     var map = {};
     links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
@@ -697,7 +884,7 @@
       document.querySelectorAll(".sec").forEach(function (s) { spy.observe(s); });
     }
 
-    /* Dynamic Last Updated date from document.lastModified */
+    /* ---------- Dynamic Last Updated (preserved) ---------- */
     var luEl = document.getElementById("lastUpdated");
     if (luEl && document.lastModified) {
       var lm = new Date(document.lastModified);
@@ -708,7 +895,7 @@
       }
     }
 
-    /* Visitor counter & Last seen */
+    /* ---------- Visitor counter (preserved) ---------- */
     var vsEl = document.getElementById("visitStats");
     if (vsEl) {
       var nowStr = new Date().toLocaleString(undefined, { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
@@ -728,6 +915,151 @@
           vsEl.textContent = "Last seen: " + seenLabel;
         });
     }
+
+    /* ---------- Dynamic PDF Resume Download ---------- */
+    (function () {
+      var btn = document.getElementById("pdfBtn");
+      if (!btn || typeof jspdf === "undefined") {
+        console.warn("PDF button or jsPDF library not found.");
+        return;
+      }
+
+      var span = btn.querySelector("span") || btn;
+      var originalLabel = span.textContent;
+
+      var pdfSections = [
+        { id: "about", title: "About Me" },
+        { id: "experience", title: "Experience & Learning Activities" },
+        { id: "projects", title: "Projects" },
+        { id: "skills", title: "Technical Skills" },
+        { id: "education", title: "Education" },
+        { id: "certifications", title: "Certifications" },
+        { id: "achievements", title: "Achievements" },
+        { id: "coursework", title: "Relevant Coursework" },
+        { id: "coding-profiles", title: "Coding Profiles" },
+        { id: "languages", title: "Languages" },
+        { id: "contact", title: "Contact" }
+      ];
+
+      btn.addEventListener("click", async function () {
+        span.textContent = "Generating PDF…";
+        btn.disabled = true;
+
+        try {
+          var { jsPDF } = window.jspdf;
+          var doc = new jsPDF("p", "mm", "a4");
+          var pageW = doc.internal.pageSize.getWidth();   // 210 mm
+          var pageH = doc.internal.pageSize.getHeight(); // 297 mm
+          var margin = 15;
+          var maxW = pageW - margin * 2;
+          var y = margin;
+
+          doc.setProperties({
+            title: "Rishvanth P. - Resume",
+            author: "Rishvanth P.",
+            subject: "Computer Science Student | AI & ML"
+          });
+
+          /* Header */
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(18);
+          doc.setTextColor(29, 26, 21);
+          doc.text("Rishvanth P.", margin, y);
+          y += 7;
+
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(10);
+          doc.setTextColor(90, 80, 70);
+          doc.text("Computer Science Student | Artificial Intelligence & Machine Learning", margin, y);
+          doc.text("Coimbatore, Tamil Nadu, India  |  rishvanthr32@gmail.com", margin, y + 5);
+          y += 12;
+
+          doc.setDrawColor(0, 0, 0);
+          doc.line(margin, y, pageW - margin, y);
+          y += 8;
+
+          function extractSectionText(el) {
+            if (!el) return "";
+            var clone = el.cloneNode(true);
+            clone.querySelectorAll("button, .no-print, .index, .bar, footer, #pdfBtn").forEach(function (n) { n.remove(); });
+
+            var result = "";
+            var walker = document.createTreeWalker(clone, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, null, false);
+            var node;
+            while (node = walker.nextNode()) {
+              if (node.nodeType === Node.TEXT_NODE) {
+                result += node.textContent;
+              } else if (node.nodeType === Node.ELEMENT_NODE) {
+                if (node.tagName === "A" && node.href) {
+                  result += node.textContent.trim() + " (" + node.href + ") ";
+                } else if (node.tagName === "BR" || node.tagName === "P" || node.tagName === "DIV" || node.tagName === "SECTION" || node.tagName === "H2" || node.tagName === "H3" || node.tagName === "H4" || node.tagName === "LI" || node.tagName === "TR") {
+                  result += "\n";
+                }
+              }
+            }
+            return result.replace(/\n\s*\n/g, "\n").trim();
+          }
+
+          pdfSections.forEach(function (sec) {
+            var el = document.getElementById(sec.id);
+            if (!el) return;
+
+            if (y > pageH - 30) {
+              doc.addPage();
+              y = margin;
+            }
+
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(13);
+            doc.setTextColor(29, 26, 21);
+            doc.text(sec.title, margin, y);
+            y += 6;
+
+            doc.setDrawColor(196, 71, 31);
+            doc.line(margin, y, margin + 18, y);
+            doc.setDrawColor(0, 0, 0);
+            y += 8;
+
+            var rawText = extractSectionText(el);
+            if (!rawText) {
+              doc.setFont("helvetica", "italic");
+              doc.setFontSize(10);
+              doc.setTextColor(120, 110, 100);
+              doc.text("No content added yet.", margin, y);
+              y += 8;
+            } else {
+              doc.setFont("helvetica", "normal");
+              doc.setFontSize(9.5);
+              doc.setTextColor(40, 40, 40);
+
+              var lines = doc.splitTextToSize(rawText, maxW);
+              lines.forEach(function (line) {
+                if (y > pageH - 20) {
+                  doc.addPage();
+                  y = margin;
+                }
+                doc.text(line, margin, y);
+                y += 4.8;
+              });
+            }
+
+            y += 8;
+          });
+
+          doc.save("Rishvanth_Resume.pdf");
+          span.textContent = "PDF Downloaded!";
+          setTimeout(function () { span.textContent = originalLabel; }, 1500);
+        } catch (err) {
+          console.error("PDF generation failed:", err);
+          span.textContent = originalLabel;
+          btn.disabled = false;
+          alert("PDF generation failed.\n\nPlease use your browser's Print → Save as PDF instead.\n(Open F12 → Console to see the technical error.)");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+
   })();
 </script>
 </body>
